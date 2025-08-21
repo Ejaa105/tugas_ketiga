@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio Ezza RA</title>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box; font-family:Arial,sans-serif;}
+    body {display:flex; background-color:#f9f9f9;}
+
+    /* Sidebar */
+    .sidebar {
+      width:250px; background:#fff; height:100vh; box-shadow:2px 0 10px rgba(0,0,0,0.1);
+      padding:20px; position:fixed; top:0; left:0; overflow-y:auto;
+    }
+    .sidebar h2 {font-size:22px; margin-bottom:20px; color:orange;}
+    .sidebar ul {list-style:none;}
+    .sidebar ul li {margin:15px 0;}
+    .sidebar ul li a {text-decoration:none; color:#333; font-weight:bold; cursor:pointer;}
+    .profile {text-align:center; margin-top:30px;}
+    .profile img {width:100%; max-width:120px; aspect-ratio:1/1; border-radius:50%; object-fit:cover;
+      border:3px solid #f0f0f0; box-shadow:0 3px 8px rgba(0,0,0,0.15);}
+    .profile h3 {margin:10px 0 5px; color:orange;}
+    .profile p {font-size:14px; color:#666;}
+
+    /* Social Icons */
+    .social-icons {margin-top:15px; display:flex; justify-content:center; gap:12px;}
+    .social-icons a {color:black; font-size:18px; transition:0.3s;}
+    .social-icons a:hover {color:orange; transform:scale(1.2);}
+
+    /* Main */
+    .main-content {margin-left:270px; padding:40px; width:100%;}
+    header {display:flex; align-items:center; justify-content:space-between; gap:30px; flex-wrap:wrap;}
+    .header-text {flex:1;}
+    .header-text h1 {font-size:40px; margin-bottom:10px;}
+    .header-text h1 span {color:orange;}
+    .header-text p {max-width:500px; color:#666;}
+    header .btn {display:inline-block; margin-top:15px; padding:10px 20px; background:orange; color:#fff;
+      border-radius:5px; text-decoration:none; cursor:pointer;}
+    .header-photo {margin-top:20px; text-align:center;}
+    .header-photo img {max-width:220px; border-radius:50%; object-fit:cover; border:4px solid #fff;
+      box-shadow:0 4px 10px rgba(0,0,0,0.2);}
+
+    /* Sections */
+    section {margin-top:50px;}
+    section h2 {text-align:center; margin-bottom:20px; font-size:28px;}
+
+    /* About */
+    .about-info {display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; text-align:center;}
+    .about-info div {background:#fff; padding:20px; border-radius:10px; box-shadow:0 3px 6px rgba(0,0,0,0.1);}
+    .about-info div h3 {margin-bottom:10px; display:flex; align-items:center; justify-content:center; gap:8px;}
+    .about-info div h3 i {color:orange;}
+
+    /* Services */
+    .services-list {display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px;}
+    .service {background:#fff; padding:20px; border-radius:10px; text-align:center; box-shadow:0 3px 6px rgba(0,0,0,0.1);}
+    .service i {font-size:30px; color:orange; margin-bottom:10px;}
+
+    /* Projects */
+    .project-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .project {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+      transition: .3s;
+      text-align: center;
+      padding-bottom: 15px;
+    }
+    .project:hover {transform: translateY(-5px);}
+    .project img {
+      width: 100%;
+      border-bottom: 3px solid orange;
+    }
+    .project h3 {
+      margin: 12px 10px 8px;
+      font-size: 18px;
+      color: #333;
+    }
+    .project p {
+      font-size: 14px;
+      color: #666;
+      padding: 0 12px;
+      line-height: 1.5;
+    }
+
+    /* Testimonials */
+    .testimonial-container {display:flex; gap:20px; justify-content:center; flex-wrap:wrap;}
+    .testimonial-card {background:#fff; border-radius:10px; box-shadow:0 4px 10px #555; width:300px; padding:20px;
+      border-bottom:4px solid orange;}
+    .testimonial-header {display:flex; align-items:center; gap:15px;}
+    .testimonial-header img {width:60px; height:60px; border-radius:50%; object-fit:cover;}
+    .testimonial-header h3 {margin:0; font-size:18px;}
+    .testimonial-header p {margin:2px 0 0; color:gray; font-size:14px;}
+    .stars {margin:10px 0; color:gold; font-size:18px;}
+    .testimonial-text {font-size:14px; color:#333; margin-bottom:15px; line-height:1.5;}
+
+    /* Modal */
+    .modal {display:none; position:fixed; z-index:9999; left:0; top:0; width:100%; height:100%;
+      background:rgba(0,0,0,0.6); justify-content:center; align-items:center;}
+    .modal-content {background:#fff; padding:25px; border-radius:10px; max-width:500px; width:90%;
+      box-shadow:0 5px 15px rgba(0,0,0,0.3); animation:fadeIn .3s ease;}
+    .modal-content h2 {margin-bottom:15px; text-align:center;}
+    .modal-content form {display:flex; flex-direction:column; gap:15px;}
+    .modal-content input, .modal-content textarea {padding:10px; border:1px solid #ccc; border-radius:5px;}
+    .modal-content button {background:orange; color:#fff; padding:10px; border:none; border-radius:5px; cursor:pointer;}
+    .close-btn {float:right; font-size:20px; cursor:pointer; color:#666;}
+    .close-btn:hover {color:red;}
+    @keyframes fadeIn {from{opacity:0; transform:scale(.9);} to{opacity:1; transform:scale(1);}}
+
+    /* Responsive */
+    @media (max-width:768px){
+      body{flex-direction:column;}
+      .sidebar{position:relative; width:100%; height:auto; display:flex; justify-content:space-around;}
+      .main-content{margin-left:0;}
+      header{flex-direction:column; text-align:center;}
+      .header-photo img{max-width:150px;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Ezza RA</h2>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#about">About me</a></li>
+      <li><a href="#services">Servis</a></li>
+      <li><a href="#projects">Project</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a id="openModalBtn">Contact</a></li>
+    </ul>
+
+    <div class="profile">
+      <img src="C:\Users\ADVAN\Documents\Ezza.jpg" alt="profile">
+      <h3>Ezza RA</h3>
+      <p>Web Developer</p>
+      <div class="social-icons">
+        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+        <a href="https://www.instagram.com/ezzara105" target="_blank"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <header>
+      <div class="header-text">
+        <h1>Hi I am <span>Ezza RA</span><br>Web Developer</h1>
+        <p>Kenalin nama gua ezza dan disini gw baru belajar bikin web mohon dimaklumi ya klo hasilnya masih seperti ini:v</p>
+        <a class="btn" id="openModalBtn2">Contact me</a>
+      </div>
+      <div class="header-photo">
+        <img src="C:\Users\ADVAN\Documents\Ezza.jpg" alt="Ezza RA">
+        <div class="social-icons">
+          <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+          <a href="https://www.instagram.com/ezzara105" target="_blank"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about">
+      <h2>About Me</h2>
+      <div class="about-info">
+        <div><h3><i class="fas fa-user"></i> Full Name</h3><p>Muhamad Ezza Raditya</p></div>
+        <div><h3><i class="fas fa-graduation-cap"></i> Education</h3><p>Universitas BSI</p></div>
+        <div><h3><i class="fas fa-briefcase"></i> Pekerjaan</h3><p>Freelancer</p></div>
+        <div><h3><i class="fas fa-envelope"></i> Contact</h3><p>ezzarda536@gmail.com</p></div>
+        <div><h3><i class="fas fa-futbol"></i> Hobi</h3><p>Bermain bola, Coding</p></div>
+        <div><h3><i class="fas fa-map-marker-alt"></i> Alamat</h3><p>Jl. Wijaya Kusuma</p></div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <h2>My Services</h2>
+      <div class="services-list">
+        <div class="service"><i class="fas fa-code"></i><h3>Web Development</h3><p>Membangun website modern & responsive.</p></div>
+        <div class="service"><i class="fas fa-paint-brush"></i><h3>UI/UX Design</h3><p>Desain antarmuka user-friendly.</p></div>
+        <div class="service"><i class="fas fa-mobile-alt"></i><h3>Responsive Design</h3><p>Optimasi tampilan mobile & desktop.</p></div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <h2>My Projects</h2>
+      <div class="project-list">
+        <div class="project">
+          <img src="C:\Users\ADVAN\Documents\AirCeting.png" alt="project1">
+          <h3>AirCeting Landing Page</h3>
+          <p>Website sederhana untuk menampilkan produk air minum dengan desain bersih dan modern.</p>
+        </div>
+        <div class="project">
+          <img src="C:\Users\ADVAN\Documents\Business Landing Page Design.png" alt="project2">
+          <h3>Business Landing Page</h3>
+          <p>Landing page profesional untuk bisnis, fokus pada branding dan konversi.</p>
+        </div>
+        <div class="project">
+          <img src="C:\Users\ADVAN\Documents\Ecom Web Page Design.png" alt="project3">
+          <h3>E-commerce Web Design</h3>
+          <p>Desain halaman e-commerce dengan fokus pada pengalaman pengguna yang responsif.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials">
+      <h2>Testimonials</h2>
+      <div class="testimonial-container">
+        <div class="testimonial-card">
+          <div class="testimonial-header">
+            <img src="https://akcdn.detik.net.id/community/media/visual/2022/12/22/potret-peta-indonesia-yang-viral-saat-messi-pamer-trofi-juara-dunia-1_43.jpeg?w=600&q=90" alt="Lionel Messi">
+            <div>
+              <h3>Lionel Messi</h3>
+              <p>Client 1</p>
+            </div>
+          </div>
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">puas dengan hasilnya, sangat profesional dan cepat dalam pengerjaan proyek...</p>
+          <p class="company">Client 1</p>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-header">
+            <img src="https://rm.id/images/berita/med/uefa-nations-league-portugal-juara-ronaldo-jumawa_10710.jpg" alt="Cristiano Ronaldo">
+            <div>
+              <h3>Cristiano Ronaldo</h3>
+              <p>Client 2</p>
+            </div>
+          </div>
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">hasilnya sangat memuaskan apalagi dengan harga yang terjangkau...</p>
+          <p class="company">Client 2</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Contact Modal -->
+  <div id="contactModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" id="closeModal">&times;</span>
+      <h2>Contact Me</h2>
+      <form>
+        <input type="text" placeholder="Nama Anda" required>
+        <input type="email" placeholder="Email Anda" required>
+        <textarea rows="4" placeholder="Pesan"></textarea>
+        <button type="submit">Kirim</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("contactModal");
+    const btn1 = document.getElementById("openModalBtn");
+    const btn2 = document.getElementById("openModalBtn2");
+    const closeBtn = document.getElementById("closeModal");
+
+    btn1.onclick = () => modal.style.display = "flex";
+    btn2.onclick = () => modal.style.display = "flex";
+    closeBtn.onclick = () => modal.style.display = "none";
+
+    window.onclick = (e) => {
+      if (e.target === modal) modal.style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
